@@ -1,8 +1,7 @@
 use std::fs;
+
 pub fn solve() {
-    let start = 'g';
-    let end = 'r';
-    println!("Steps between {start} and {end} is {}", get_steps_between(start, end));
+
     let data = fs::read_to_string("./data/day_2.txt")
         .expect("Failed to read data");
 
@@ -15,8 +14,6 @@ pub fn solve() {
         steps += 1;
     }
     println!("Travelled a distance of {distance} over {steps} steps!");
-
-
 }
 
 fn get_steps_between(start_pos: char, end_pos: char) -> i8 {
