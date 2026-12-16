@@ -19,20 +19,16 @@ pub fn solve() {
 fn get_steps_between(start_pos: char, end_pos: char) -> i8 {
     let order = ['r', 'o', 'y', 'g', 'b', 'v'];
 
-    if order.contains(&start_pos) && order.contains(&end_pos) {
-        let start_pos_idx: i8 = match order.iter().position(|x| x == &start_pos) {
-            Some(i) => i as i8,
-            _ => panic!("Invalid start position character"),
-        };
-        let end_pos_idx: i8 = match order.iter().position(|x| x == &end_pos) {
-            Some(i) => i as i8,
-            _ => panic!("Invalid end position character"),
-        };
-        let diff = &end_pos_idx - &start_pos_idx;
-        let full_round = order.len() as i8;
-        if diff == 0 {full_round} else { if diff > 0 { diff } else {diff + full_round} }
+    let start_pos_idx: i8 = match order.iter().position(|x| x == &start_pos) {
+        Some(i) => i as i8,
+        _ => panic!("Invalid start position character: {start_pos}"),
+    };
+    let end_pos_idx: i8 = match order.iter().position(|x| x == &end_pos) {
+        Some(i) => i as i8,
+        _ => panic!("Invalid end position character: {end_pos}"),
+    };
+    let diff = &end_pos_idx - &start_pos_idx;
+    let full_round = order.len() as i8;
+    if diff == 0 {full_round} else { if diff > 0 { diff } else {diff + full_round} }
 
-    } else {
-        panic!("Invalid start/end positions");
-    }
 }
